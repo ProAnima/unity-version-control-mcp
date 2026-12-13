@@ -84,6 +84,10 @@ Client setup always pins `UVCS_ALLOWED_WORKSPACES` to the configured workspace. 
 - `cm` output in error results is truncated (2,000 characters in the message, 16,384 characters each for stdout and stderr in the details). `uvcs_diff_file` and `uvcs_revision_diff` output is truncated at 200,000 characters and marked `truncated: true`.
 - History tools (`uvcs_changeset_diff`, `uvcs_revision_diff`, `uvcs_file_history`, `uvcs_annotate`, `uvcs_branch_list`, `uvcs_label_list`, `uvcs_merge_preview`) are read-only in every profile. Object specs are validated (`cs:N`, `lb:NAME`, `sh:N`, or a branch path that cannot start with `-`), `cm diff` never receives an item path (which would open the GUI Diff window), and `uvcs_merge_preview` never passes `--merge`.
 
+## Network access
+
+The MCP server makes no network requests of its own; only `cm` talks to the Unity Version Control server. The single request in the package is the release check of the `uvcs-mcp doctor` command: an HTTPS `GET` of `https://registry.npmjs.org/@proanima%2Fuvcs-mcp/latest`, with a 3-second timeout and no redirects. Nothing about the workspace is sent. Only a plain SemVer string from the answer is used, and any failure is reported as "check skipped" without failing `doctor`. Turn it off with `--no-update-check` or `UVCS_NO_UPDATE_CHECK=1`.
+
 ## Cross-process write lock
 
 Confirm steps are serialized per workspace inside one server process and, when the workspace has a `.plastic` folder, across processes through `.plastic/uvcs-mcp.write.lock`. This matters when several AI clients are configured for the same checkout.

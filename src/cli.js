@@ -3,6 +3,7 @@ import { startServer } from "./server.js";
 import { doctorHelp, runDoctor } from "./cli/doctor.js";
 import { initHelp, runInit } from "./cli/init.js";
 import { runSkill } from "./cli/skill.js";
+import { COPYRIGHT, ENDORSEMENT, ISSUES_URL, PRODUCT_NAME, VERSION } from "./about.js";
 
 const [command, ...args] = process.argv.slice(2);
 
@@ -27,8 +28,13 @@ async function main() {
     return;
   }
 
+  if (command === "--version" || command === "-v" || command === "version") {
+    process.stdout.write(`${PRODUCT_NAME} ${VERSION}\n`);
+    return;
+  }
+
   if (command === "--help" || command === "-h" || command === "help") {
-    process.stdout.write(`UVCS MCP
+    process.stdout.write(`${PRODUCT_NAME} ${VERSION} ${ENDORSEMENT}
 
 Usage:
   uvcs-mcp                        Start the MCP stdio server (what MCP clients run)
@@ -36,6 +42,7 @@ Usage:
   uvcs-mcp init-local [options]   Configure clients to run this git checkout
   uvcs-mcp doctor [options]       Check cm and one workspace, or every workspace in a manifest
   uvcs-mcp skill install [opts]   Install the agent skill for Claude Code, Codex, Cursor, OpenCode, ...
+  uvcs-mcp --version              Print the version
   uvcs-mcp <command> --help       Show the options of one command
 
 Setup options (init, init-local)
@@ -60,8 +67,17 @@ Environment:
   UVCS_CM_PATH             Optional path to the cm executable
   UVCS_MCP_MODE            readonly | standard
   CODEX_HOME               Codex config folder used by init --client=codex
+
+${COPYRIGHT}. MIT License.
+Issues and feedback: ${ISSUES_URL}
 `);
     return;
+  }
+
+  // MCP clients start the server without arguments. Anything else is a typo,
+  // and starting a stdio server on it would just wait silently for input.
+  if (command !== undefined) {
+    throw Object.assign(new Error(`Unknown command "${command}". Run "uvcs-mcp --help" for the commands.`), { exitCode: 2 });
   }
 
   await startServer();

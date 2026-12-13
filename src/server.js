@@ -9,10 +9,13 @@ import { createFleetTools } from "./tools/fleet.js";
 import { toolFailure, toolSuccess } from "./server/tool-result.js";
 import { withWorkspaceWriteLock } from "./server/write-lock.js";
 import { auditToolCall } from "./services/audit.js";
+import { PRODUCT_NAME, VERSION, WEBSITE_URL } from "./about.js";
 
 const SERVER_INFO = {
   name: "uvcs-mcp",
-  version: "1.4.1"
+  title: PRODUCT_NAME,
+  version: VERSION,
+  websiteUrl: WEBSITE_URL
 };
 
 const SERVER_INSTRUCTIONS = [

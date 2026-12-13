@@ -45,6 +45,12 @@ Settings never come from files inside the workspace, so repository content canno
 | `UVCS_WRITE_TIMEOUT_MS` | `300000` | Timeout for mutating `cm` commands (update, add, undo, checkout, release checkout, branch create, label create, switch, merge, checkin). Exceeding it terminates the process and returns `WRITE_INTERRUPTED_STATE_UNKNOWN`. |
 | `UVCS_MAX_OUTPUT_BYTES` | `10485760` (10 MiB) | Limit for the combined stdout and stderr of one `cm` command. Exceeding it terminates the process and returns `PROCESS_OUTPUT_TOO_LARGE` for reads or `WRITE_INTERRUPTED_STATE_UNKNOWN` for writes. |
 
+### Command line
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `UVCS_NO_UPDATE_CHECK` | unset | `1`, `true`, or `yes` turns off the release check of `uvcs-mcp doctor` (same as `--no-update-check`). The check is one HTTPS request for the package's latest version on registry.npmjs.org; it never runs in the MCP server. |
+
 Every `cm` process runs without a shell, with stdin closed, and with `LC_ALL=C.UTF-8` added to the inherited environment.
 
 ### Removed variables
