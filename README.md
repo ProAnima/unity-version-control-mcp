@@ -1,6 +1,8 @@
-# UVCS MCP - Unity Version Control / Plastic SCM MCP Server
+# UVCS MCP
 
-![UVCS MCP header](https://raw.githubusercontent.com/ProAnima/unity-version-control-mcp/main/assets/uvcs-mcp-header.png)
+![UVCS MCP by ProAnima](https://raw.githubusercontent.com/ProAnima/unity-version-control-mcp/main/assets/uvcs-mcp-header.png)
+
+Unity Version Control / Plastic SCM MCP server by ProAnima.
 
 Safe MCP server for Plastic SCM, Unity Version Control, and Unity DevOps Version Control source-control workspaces (`cm` **10.0.16.6656+**, including **11.x**).
 
@@ -293,6 +295,11 @@ The smoke test creates temporary branches, labels, checkins, and a merge through
 - [Wiki Source](wiki/Home.md)
 - [Changelog](CHANGELOG.md)
 
-## Maintainer
+## About
 
-Ian Panaev, ProAnimaStudio, 2026. Contact: proanimastudio@gmail.com.
+UVCS MCP by ProAnima. © 2026 ProAnima Studio. Released under the [MIT License](LICENSE).
+
+- Website: [proanima.net](https://proanima.net)
+- Questions, bugs, and feature requests: [GitHub Issues](https://github.com/ProAnima/unity-version-control-mcp/issues)
+- Vulnerabilities: report privately as described in [SECURITY.md](SECURITY.md)
+- Contact: info@proanima.net
