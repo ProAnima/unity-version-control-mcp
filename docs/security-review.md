@@ -1,6 +1,6 @@
 # Security Review
 
-This review records the security posture for the `1.x` release line, updated for `1.4.1`. The operational model is described in [Security Model](security.md).
+This review records the security posture for the `1.x` release line, updated for `1.4.2`. The operational model is described in [Security Model](security.md).
 
 ## Changes reviewed for 1.4.0
 
@@ -117,8 +117,10 @@ This review records the security posture for the `1.x` release line, updated for
 
 ## Dependency posture
 
-- Runtime dependencies are pinned to exact versions: `@modelcontextprotocol/sdk` `1.32.1` and `zod` `4.6.7`. No transitive overrides are needed.
-- At the `1.4.1` release, `npm audit` and `npm audit --omit=dev` report 0 vulnerabilities.
+- Runtime dependencies are pinned to exact versions: `@modelcontextprotocol/sdk` `1.32.2` and `zod` `4.6.7`. No transitive overrides are needed.
+- At the `1.4.2` release, `npm audit` and `npm audit --omit=dev` report 0 vulnerabilities. Version 1.4.2 updates the MCP SDK to 1.32.2, which resolves `cross-spawn` (critical, command injection on Windows when spawning batch files), `hono`, and `@hono/node-server` advisories published after 1.4.1. UVCS MCP does not use the SDK's HTTP server or its process spawning, but fresh installs of 1.4.1 that resolve the older versions should upgrade.
+- Workflows pin every action to a commit SHA, declare least-privilege `permissions`, do not persist the checkout token, and the release job does not restore the npm cache. Dependabot proposes npm and Actions updates weekly.
+- The only network request of the package is the explicit release check of `uvcs-mcp doctor` (HTTPS GET of the latest version on registry.npmjs.org); the MCP server makes none. See [Security](security.md#network-access).
 - npm and the MCP Registry are published from GitHub Actions through OIDC; no long-lived npm or registry tokens are stored. The workflow pins `mcp-publisher` and verifies its Sigstore bundle with cosign before running it.
 - `npm run audit:prod` runs in CI and before publishing.
 - UVCS MCP is stdio-only. The MCP SDK's HTTP server dependencies are installed but not used; any future HTTP transport work requires a separate review.
