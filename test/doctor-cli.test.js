@@ -10,7 +10,9 @@ import { DOCTOR_OPTIONS } from "../src/cli/doctor.js";
 const execFileAsync = promisify(execFile);
 const fakeCmEnv = {
   ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("UVCS_"))),
-  UVCS_CM_ARGS: path.resolve("scripts/fake-cm.js")
+  UVCS_CM_ARGS: path.resolve("scripts/fake-cm.js"),
+  // Tests never ask the npm registry for a newer release.
+  UVCS_NO_UPDATE_CHECK: "1"
 };
 
 async function runDoctor(args, bin = "src/cli.js") {

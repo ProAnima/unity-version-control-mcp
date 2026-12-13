@@ -303,3 +303,5 @@ UVCS MCP by ProAnima. © 2026 ProAnima Studio. Released under the [MIT License](
 - Questions, bugs, and feature requests: [GitHub Issues](https://github.com/ProAnima/unity-version-control-mcp/issues)
 - Vulnerabilities: report privately as described in [SECURITY.md](SECURITY.md)
 - Contact: info@proanima.net
+
+`uvcs-mcp --version` prints the installed version. `uvcs-mcp doctor` also tells whether a newer release is on npm; the MCP server itself never checks.

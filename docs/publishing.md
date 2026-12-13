@@ -20,6 +20,7 @@ npm run smoke:pack
 ```
 
 - `npm run check` runs `node --check` on every JavaScript file in `src/` and `scripts/`; new files are picked up automatically.
+- The MCP server and `uvcs-mcp --version` read the version from `package.json` (`src/about.js`), so there is no version literal to update in the code.
 - `npm run release:check` verifies that the version markers agree, that `server.json` matches `package.json` (name and `mcpName`, versions, npm identifier, description length, icon file, documented environment variables), and fails on any `@proanima/uvcs-mcp@X.Y.Z` pin in README, `SECURITY.md`, `SUPPORT.md`, `CONTRIBUTING.md`, `docs/`, `wiki/`, or `templates/` that does not match `package.json`. Release notes under `docs/releases/` are excluded.
 - `npm run smoke:pack` packs the package, installs the tarball into a clean temporary project, and starts the installed server to confirm it lists its tools. It replaces `npm pack --dry-run`; run it through `npm run` so it can locate the npm CLI.
 
@@ -30,7 +31,7 @@ CI runs the gate (without the full `npm audit`) on Ubuntu, Windows, and macOS wi
 ## Release procedure
 
 1. Move completed changelog entries from `Unreleased` to the target version and date.
-2. Update `package.json`, `package-lock.json`, `server.json` (`version` and `packages[0].version`), `src/server.js`, the package spec in `src/cli/init.js`, README, wiki, release notes, and every pinned `@proanima/uvcs-mcp@X.Y.Z` in user-facing docs.
+2. Update `package.json`, `package-lock.json`, `server.json` (`version` and `packages[0].version`), the package spec in `src/cli/init.js`, README, wiki, release notes, and every pinned `@proanima/uvcs-mcp@X.Y.Z` in user-facing docs.
 3. Run the complete release gate.
 4. Commit the release metadata to `main` and push.
 5. Create and push an annotated `v<version>` tag.

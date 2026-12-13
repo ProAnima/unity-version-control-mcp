@@ -9,7 +9,9 @@ const nodeGlobals = {
   setInterval: "readonly",
   clearInterval: "readonly",
   TextDecoder: "readonly",
-  URL: "readonly"
+  URL: "readonly",
+  AbortSignal: "readonly",
+  structuredClone: "readonly"
 };
 
 export default [

@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+Brings the package in line with ProAnima Brand 2.13 (product `uvcs-mcp`) and restores a green CI.
+
+### Added
+
+- `uvcs-mcp --version` (also `-v` and `version`). `--help` starts with the name, version, and "by ProAnima" and ends with the copyright and the Issues link.
+- `uvcs-mcp doctor` reports the installed version and whether a newer release is on npm (one HTTPS request; `--no-update-check` or `UVCS_NO_UPDATE_CHECK=1` turns it off). The MCP server never makes this request.
+- The MCP server reports `title: "UVCS MCP"` and the project website in its server info; the version comes from `package.json`.
+- Dependabot for npm and GitHub Actions.
+
+### Changed
+
+- Brand identity: the icon (also used by the MCP Registry entry) and the README header come from ProAnima Brand; the copyright is "© 2026 ProAnima Studio" in LICENSE, `--help`, and README; `author` in package.json and the skill metadata is ProAnima Studio.
+- Vulnerabilities are reported through GitHub private vulnerability reporting, with info@proanima.net as the fallback; support contact is info@proanima.net.
+- An unknown command (for example a mistyped option) now fails with exit code 2 instead of starting the stdio server, which waited silently for input.
+- Workflows: actions pinned to commit SHAs, least-privilege `permissions` in every workflow and job, `persist-credentials: false`, and no npm cache in the release job.
+- `@modelcontextprotocol/sdk` 1.32.2 and ESLint 10.17.0.
+
+### Fixed
+
+- CI on `main` failed at `npm run audit:prod` since 6 December 2026: the lockfile resolved `cross-spawn` 7.0.6 (critical) and vulnerable `hono` and `@hono/node-server` through the MCP SDK. `npm audit` now reports 0 vulnerabilities.
+
 ## 1.4.1 - 2026-10-26
 
 Distribution release: UVCS MCP is published to the official MCP Registry as `io.github.ProAnima/uvcs-mcp`. The server and its tools are unchanged from 1.4.0.

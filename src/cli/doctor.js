@@ -7,6 +7,8 @@ import { createCmBackend } from "../backend/cm.js";
 import { createTools } from "../tools/index.js";
 import { findCmExecutable } from "../platform/paths.js";
 import { parseArgsError } from "./init.js";
+import { checkForUpdate, formatUpdateCheck, updateCheckDisabled } from "./update-check.js";
+import { PACKAGE_NAME, VERSION } from "../about.js";
 
 export const DOCTOR_OPTIONS = {
   help: { type: "boolean", short: "h" },
@@ -14,7 +16,8 @@ export const DOCTOR_OPTIONS = {
   manifest: { type: "string" },
   cm: { type: "string" },
   mode: { type: "string" },
-  "allow-no-workspace": { type: "boolean" }
+  "allow-no-workspace": { type: "boolean" },
+  "no-update-check": { type: "boolean" }
 };
 
 export function doctorHelp() {
@@ -32,11 +35,16 @@ Options:
   --cm=<path>              cm executable (default: $UVCS_CM_PATH, else cm on PATH)
   --mode=<mode>            readonly | standard (default: $UVCS_MCP_MODE or readonly)
   --allow-no-workspace     Only check cm; do not fail when no workspace is set
+  --no-update-check        Do not ask the npm registry for a newer release
+                           (also: UVCS_NO_UPDATE_CHECK=1)
   -h, --help               Show this help
+
+The update check is the only network request of uvcs-mcp: one GET of the
+package's latest version from registry.npmjs.org. The MCP server never makes it.
 `;
 }
 
-export async function runDoctor(args = [], { env: baseEnv = process.env, stdout = process.stdout } = {}) {
+export async function runDoctor(args = [], { env: baseEnv = process.env, stdout = process.stdout, fetchImpl = globalThis.fetch } = {}) {
   const options = parseDoctorArgs(args);
   const write = (text) => stdout.write(text);
   if (options.help) {
@@ -48,9 +56,19 @@ export async function runDoctor(args = [], { env: baseEnv = process.env, stdout 
   if (options.workspace) env.UVCS_WORKSPACE = options.workspace;
   if (options.cm) env.UVCS_CM_PATH = options.cm;
   if (options.mode) env.UVCS_MCP_MODE = options.mode;
+  if (options.manifest && options.workspace) throw usageError("Use either --workspace or --manifest, not both");
+  // Runs next to the cm checks; its result is printed last.
+  const update = options.noUpdateCheck || updateCheckDisabled(env)
+    ? Promise.resolve({ status: "disabled" })
+    : checkForUpdate({ packageName: PACKAGE_NAME, currentVersion: VERSION, fetchImpl });
+  const writeVersion = async () => {
+    write(`\nUVCS MCP:  ${VERSION}\n`);
+    write(formatUpdateCheck(await update, { packageName: PACKAGE_NAME, currentVersion: VERSION }));
+  };
+
   if (options.manifest) {
-    if (options.workspace) throw usageError("Use either --workspace or --manifest, not both");
     await runFleetDoctor(options.manifest, env, write);
+    await writeVersion();
     return;
   }
 
@@ -62,6 +80,7 @@ export async function runDoctor(args = [], { env: baseEnv = process.env, stdout 
     write(`Workspace: ${config.workspace}\n`);
     write(`Error:     ${result.error.message}\n`);
     markFailed();
+    await writeVersion();
     return;
   }
   printDoctorReport(result.report, write);
@@ -72,6 +91,7 @@ export async function runDoctor(args = [], { env: baseEnv = process.env, stdout 
     write("Hint: pass --workspace=<path> (the folder that contains .plastic), set UVCS_WORKSPACE, or use --manifest=<file>.\n");
     if (!options.allowNoWorkspace) markFailed();
   }
+  await writeVersion();
 }
 
 function parseDoctorArgs(args) {

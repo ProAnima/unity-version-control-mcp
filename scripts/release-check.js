@@ -9,10 +9,6 @@ const version = packageJson.version;
 
 const checks = [
   {
-    file: "src/server.js",
-    pattern: `version: "${version}"`
-  },
-  {
     file: "src/cli/init.js",
     pattern: `@proanima/uvcs-mcp@${version}`
   },
