@@ -32,9 +32,5 @@ Please include sanitized output only. Remove server credentials, access tokens, 
 
 For security reports, use [SECURITY.md](SECURITY.md).
 
-For maintainer contact:
-
-```text
-proanimastudio@gmail.com
-```
+For anything else, contact ProAnima Studio at `info@proanima.net`.
 

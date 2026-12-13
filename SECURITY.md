@@ -16,11 +16,9 @@ Users of `1.2.x` and earlier should upgrade to `1.3.0` or newer. It fixes option
 
 Please do not open a public issue for a vulnerability.
 
-Send a report to:
+Report it privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability**, or go to <https://github.com/ProAnima/unity-version-control-mcp/security/advisories/new>. The report stays visible only to you and the maintainers until a fix is published.
 
-```text
-proanimastudio@gmail.com
-```
+If you cannot use GitHub, email `info@proanima.net`.
 
 Include:
 

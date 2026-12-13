@@ -4,7 +4,7 @@ description: Work safely with Unity Version Control (Plastic SCM) through the uv
 license: MIT
 compatibility: Requires the uvcs MCP server (npm package @proanima/uvcs-mcp) to be connected to the agent, the Plastic SCM / Unity Version Control cm CLI 10.0.16.6656 or newer, and an existing workspace. Works in agents that load SKILL.md skills and MCP servers, such as Claude Code, Codex, Cursor, OpenCode, and Gemini CLI.
 metadata:
-  author: Ian Panaev, ProAnimaStudio
+  author: ProAnima Studio
   version: "1.0.0"
   homepage: https://github.com/ProAnima/unity-version-control-mcp
   mcp-server: uvcs
