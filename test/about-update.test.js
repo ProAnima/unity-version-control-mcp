@@ -29,7 +29,7 @@ test("about data comes from package.json and the brand", () => {
   assert.match(fs.readFileSync("LICENSE", "utf8"), /^Copyright © 2026 ProAnima Studio$/m);
 });
 
-test("--version prints the product name and version; --help adds copyright and Issues", async () => {
+test("--version prints the product name and version; --help adds copyright, the product page and Issues", async () => {
   for (const flag of ["--version", "-v", "version"]) {
     const { stdout } = await execFileAsync(process.execPath, [cli, flag]);
     assert.equal(stdout, `UVCS MCP ${pkg.version}\n`);
@@ -37,6 +37,7 @@ test("--version prints the product name and version; --help adds copyright and I
   const { stdout } = await execFileAsync(process.execPath, [cli, "--help"]);
   assert.match(stdout, new RegExp(`^UVCS MCP ${pkg.version.replaceAll(".", "\\.")} by ProAnima\\n`));
   assert.match(stdout, /© 2026 ProAnima Studio\. MIT License\./);
+  assert.match(stdout, /Product page: https:\/\/proanima\.net\/en\/products\/uvcs-mcp\//);
   assert.match(stdout, /Issues and feedback: https:\/\/github\.com\/ProAnima\/unity-version-control-mcp\/issues/);
 });
 
