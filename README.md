@@ -300,7 +300,7 @@ The smoke test creates temporary branches, labels, checkins, and a merge through
 
 UVCS MCP by ProAnima. © 2026 ProAnima Studio. Released under the [MIT License](LICENSE).
 
-- Website: [proanima.net](https://proanima.net)
+- Product page: [proanima.net/en/products/uvcs-mcp](https://proanima.net/en/products/uvcs-mcp/)
 - Questions, bugs, and feature requests: [GitHub Issues](https://github.com/ProAnima/unity-version-control-mcp/issues)
 - Vulnerabilities: report privately as described in [SECURITY.md](SECURITY.md)
 - Contact: info@proanima.net

@@ -3,7 +3,7 @@ import { startServer } from "./server.js";
 import { doctorHelp, runDoctor } from "./cli/doctor.js";
 import { initHelp, runInit } from "./cli/init.js";
 import { runSkill } from "./cli/skill.js";
-import { COPYRIGHT, ENDORSEMENT, ISSUES_URL, PRODUCT_NAME, VERSION } from "./about.js";
+import { COPYRIGHT, ENDORSEMENT, ISSUES_URL, PRODUCT_NAME, PRODUCT_PAGE_URL, VERSION } from "./about.js";
 
 const [command, ...args] = process.argv.slice(2);
 
@@ -69,6 +69,7 @@ Environment:
   CODEX_HOME               Codex config folder used by init --client=codex
 
 ${COPYRIGHT}. MIT License.
+Product page: ${PRODUCT_PAGE_URL}
 Issues and feedback: ${ISSUES_URL}
 `);
     return;

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `--help` and the README's About section link the product page on the studio site, https://proanima.net/en/products/uvcs-mcp/ (ProAnima Brand 2.13.31, rule `about-links`).
+
 ## 1.4.2 - 2026-12-13
 
 Brings the package in line with ProAnima Brand 2.13 (product `uvcs-mcp`), updates the MCP SDK past vulnerable transitive dependencies, and restores a green CI.

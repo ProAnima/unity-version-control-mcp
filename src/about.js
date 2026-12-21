@@ -12,3 +12,5 @@ export const VERSION = packageJson.version;
 export const COPYRIGHT = "© 2026 ProAnima Studio";
 export const ISSUES_URL = packageJson.bugs.url;
 export const WEBSITE_URL = packageJson.homepage;
+// The product page on the studio site (about-links), shown by --help.
+export const PRODUCT_PAGE_URL = "https://proanima.net/en/products/uvcs-mcp/";
